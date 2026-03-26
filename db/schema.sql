@@ -1,0 +1,20 @@
+-- Create users
+CREATE TABLE users(
+	id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	password_hash TEXT NOT NULL,
+	first_name TEXT NOT NULL,
+	last_name TEXT NOT NULL,
+	username TEXT NOT NULL UNIQUE,
+	member BOOLEAN DEFAULT FALSE,
+	admin BOOLEAN DEFAULT FALSE
+);
+
+-- Create posts (many to one with users)
+CREATE TABLE posts(
+	id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	title TEXT,
+	content TEXT NOT NULL,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	user_id INTEGER REFERENCES users(id)
+
+);

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+    }
+    form {
+      max-width: 400px;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <h1>Sign Up</h1>
+
+  <form action="/signup" method="POST">
+    
+    <label for="first_name">First Name</label>
+    <input 
+      type="text" 
+      id="first_name" 
+      name="first_name" 
+      required 
+    />
+
+    <label for="last_name">Last Name</label>
+    <input 
+      type="text" 
+      id="last_name" 
+      name="last_name" 
+      required 
+    />
+
+    <label for="username">Username</label>
+    <input 
+      type="text" 
+      id="username" 
+      name="username" 
+      required 
+    />
+
+    <label for="password">Password</label>
+    <input 
+      type="password" 
+      id="password" 
+      name="password" 
+      required 
+    />
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p>
+    Already have an account? 
+    <a href="/login">Log in</a>
+  </p>
+
+  <%- include('partials/footer') %>
+
+</body>
+</html>
