@@ -17,7 +17,9 @@ app.use(express.urlencoded({ extended: true }));
 
 
 const authRouter = require("./routes/authRouter");
+const usersRouter = require("./routes/usersRouter");
 app.use('/', authRouter);
+app.use('/', usersRouter);
 app.get('/', (req, res) => { res.redirect("/signup"); });
 
 

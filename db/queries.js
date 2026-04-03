@@ -3,6 +3,17 @@ const pool = require("./pool");
 async function createUserInDB(firstName, lastName, username, password_hash) {
 	await pool.query("INSERT INTO users (first_name, last_name, username, password_hash) VALUES ($1, $2, $3, $4)", [firstName, lastName, username, password_hash]);
 }
+
+async function checkUserMembershipInDB(id) {
+	const rows = await pool.query("SELECT member FROM users WHERE id = $1", [id]);
+	return rows;
+}
+
+async function addMembershipToUserInDB(id) {
+	await pool.query("UPDATE users SET member = TRUE WHERE id = $1", [id]);
+}
 module.exports = {
 	createUserInDB,
+	addMembershipToUserInDB,
+	checkUserMembershipInDB,
 }
