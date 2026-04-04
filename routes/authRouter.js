@@ -1,5 +1,6 @@
 const { body, validationResult } = require("express-validator");
 const { Router } = require("express");
+const passport = require("passport");
 const authRouter = Router();
 const authController = require("../controllers/authController.js");
 
@@ -21,6 +22,9 @@ const validateUser = [
 
 authRouter.get("/signup", authController.showSignUpForm);
 authRouter.post("/signup", validateUser, authController.createUser);
+
+authRouter.get("/login", authController.showLoginForm);
+authRouter.post("/login", passport.authenticate("local", { successRedirect: "/", failureRedirect: "/" }));
 
 module.exports = authRouter;
 

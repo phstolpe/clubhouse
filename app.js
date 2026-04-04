@@ -3,17 +3,32 @@ const express = require('express')
 const app = express()
 const port = 3000
 const session = require("express-session");
+const passport = require("passport");
+
 require('dotenv').config();
+require("./config/passport");
+const db = require("./db/pool");
 
 app.set("views", path.join(__dirname, "views"));
 app.set('view engine', 'ejs');
 
-app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(session({
+	store: new (require("connect-pg-simple")(session))({
+		pool: db
+	}),
+	secret: "cats",
+	resave: false,
+	saveUninitialized: false
+}));
+app.use(passport.session());
 
-// app.use(session({
+// app.use((req, res, next) => {
+// 	console.log(req.session);
+// 	console.log(req.user);
+// 	next();
 //
-// }));
+// });
 
 
 const authRouter = require("./routes/authRouter");
@@ -25,7 +40,7 @@ app.get('/', (req, res) => { res.redirect("/signup"); });
 
 app.use((err, req, res, next) => {
 	console.log(err);
-	res.status(500).send("Oops, something went wrong");
+	res.status(500).send(err);
 });
 
 app.listen(port, () => {

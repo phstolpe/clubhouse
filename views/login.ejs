@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+    }
+    form {
+      max-width: 400px;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <h1>Login</h1>
+
+  <form action="/login" method="POST">
+    
+    <label for="username">Name</label>
+    <input 
+      type="text" 
+      id="username" 
+      name="username" 
+      required 
+    />
+
+    <label for="password">Password</label>
+    <input 
+      type="password" 
+      id="password" 
+      name="password" 
+      required 
+    />
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p>
+    Do not have an account? 
+    <a href="/signup">Sign up</a>
+  </p>
+
+  <%- include('partials/footer') %>
+
+</body>
+</html>

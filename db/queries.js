@@ -12,8 +12,18 @@ async function checkUserMembershipInDB(id) {
 async function addMembershipToUserInDB(id) {
 	await pool.query("UPDATE users SET member = TRUE WHERE id = $1", [id]);
 }
+async function getUserFromDBByUsername(username) {
+	const { rows } = await pool.query("SELECT * FROM users WHERE username = $1", [username]);
+	return rows;
+}
+async function getUserFromDBById(id) {
+	const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [id]);
+	return rows;
+}
 module.exports = {
 	createUserInDB,
 	addMembershipToUserInDB,
 	checkUserMembershipInDB,
+	getUserFromDBByUsername,
+	getUserFromDBById
 }
