@@ -1,19 +1,25 @@
 const db = require("../db/queries");
 
-async function showMembershipForm(req, res, next) {
-	const result = await db.checkUserMembershipInDB(2);
-	const membershipStatus = result.rows[0].member;
-	console.log(membershipStatus);
-	res.render("join-the-club", { membership: membershipStatus });
+async function showMembershipForm(req, res) {
+	const member = await db.checkUserMembershipInDB(req.user.id);
+	res.render("join-the-club", { isMember: member });
 }
 
 
-async function checkMembershipPassword(req, res, next) {
+async function checkMembershipOrAdminshipPassword(req, res, next) {
 	if (req.body.password === process.env.MEMBERSHIP_SECRET) {
-		await db.addMembershipToUserInDB(2);
+		await db.addMembershipToUserInDB(req.user.id);
 	}
-	showMembershipForm(req, res, next);
+	if (req.body.password === process.env.ADMIN_SECRET) {
+		await db.addAdminshipToUserInDB(req.user.id);
+		await db.addMembershipToUserInDB(req.user.id);
+	}
+	showMembershipForm(req, res);
 
+}
+async function adminRemoveMessage(req, res) {
+	await db.deleteMessageFromDB(req.params.id);
+	getMessages(req, res);
 }
 
 function showMessageForm(req, res, next) {
@@ -27,15 +33,23 @@ async function postNewMessage(req, res, next) {
 }
 
 async function getMessages(req, res, next) {
-	res.render("home-page", { user: req.user, messages: await db.getMessagesFromDB() });
+	const messages = await db.getMessagesFromDB();
+	let member = false;
+	let admin = false;
+	if (req.user) {
+		member = await db.checkUserMembershipInDB(req.user.id);
+		admin = await db.checkUserAdminshipInDB(req.user.id);
+	}
+	res.render("home-page", { user: req.user || null, messages: messages, isMember: member, isAdmin: admin });
 }
 
 
 
 module.exports = {
 	showMembershipForm,
-	checkMembershipPassword,
+	checkMembershipOrAdminshipPassword,
 	showMessageForm,
 	postNewMessage,
 	getMessages,
+	adminRemoveMessage
 }

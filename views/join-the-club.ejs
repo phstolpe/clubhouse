@@ -14,13 +14,11 @@
     <button type="submit">Submit</button>
   </form>
 
-  <% if (typeof membership !== 'undefined') { %>
-    <% if (membership) { %>
+    <% if (user.member) { %>
       <p style="color: green;">✅ You are a member!</p>
     <% } else { %>
       <p style="color: red;">❌ Incorrect password. Try again.</p>
     <% } %>
-  <% } %>
 </div>
 
 <%- include('partials/footer') %>

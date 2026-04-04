@@ -33,16 +33,19 @@
 
   <h1>Homepage</h1>
     <% if(user) {%>
-    <h2>logged in</h2>
     <a href="/new-message">Create new message</a>
     <% } %>
     <% messages.forEach(function(message) { %>
   <div class="message">
-      <%if(user){%>
+      <%if(isMember){%>
       <small><%= message.first_name %></small><small><%= message.last_name %></small>
       <%}%>
-    <p><%= message.content %></p>
-      <%if(user){%>
+      <p><%= message.content %></p>
+      <%if(isAdmin){%>
+      <form action="/messages/<%= message.id%>"  method="POST">
+	<button>Delete</button></form>
+      <%}%>
+      <%if(isMember){%>
     <small><%= message.created_at%></small>
       <%}%>
   </div>

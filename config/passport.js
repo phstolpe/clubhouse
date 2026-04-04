@@ -6,15 +6,13 @@ const bcrypt = require("bcryptjs");
 const strategyFunction = async (username, password, done) => {
 	try {
 		const rows = await db.getUserFromDBByUsername(username);
-		console.log(rows);
 		const user = rows[0];
-		console.log(user);
-		const match = await bcrypt.compare(password, user.password_hash);
 
 
 		if (!user) {
 			return done(null, false, { message: "Incorrect username" });
 		}
+		const match = await bcrypt.compare(password, user.password_hash);
 		if (!match) {
 			return done(null, false, { message: "Incorrect password" });
 		}

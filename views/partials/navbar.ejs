@@ -1,7 +1,10 @@
 <nav>
   <a href="/">Home</a>
   <a href="/items">Items</a>
+  <% if(user){ %>
   <a href="/membership">Membership</a>
+  <h2>Logged in as <%= user.username%></h2>
+  <%}%>
   <a href="/logout">Log out</a>
 </nav>
 <hr>

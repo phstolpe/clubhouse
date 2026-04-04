@@ -23,12 +23,11 @@ app.use(session({
 }));
 app.use(passport.session());
 
-// app.use((req, res, next) => {
-// 	console.log(req.session);
-// 	console.log(req.user);
-// 	next();
-//
-// });
+app.use((req, res, next) => {
+	res.locals.user = req.user;
+	next();
+});
+
 
 
 const authRouter = require("./routes/authRouter");

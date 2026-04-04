@@ -5,12 +5,21 @@ async function createUserInDB(firstName, lastName, username, password_hash) {
 }
 
 async function checkUserMembershipInDB(id) {
-	const rows = await pool.query("SELECT member FROM users WHERE id = $1", [id]);
-	return rows;
+	const { rows } = await pool.query("SELECT member FROM users WHERE id = $1", [id]);
+	const { member } = rows[0];
+	return member;
+}
+async function checkUserAdminshipInDB(id) {
+	const { rows } = await pool.query("SELECT admin FROM users WHERE id = $1", [id]);
+	const { admin } = rows[0];
+	return admin;
 }
 
 async function addMembershipToUserInDB(id) {
 	await pool.query("UPDATE users SET member = TRUE WHERE id = $1", [id]);
+}
+async function addAdminshipToUserInDB(id) {
+	await pool.query("UPDATE users SET admin = TRUE WHERE id = $1", [id]);
 }
 async function getUserFromDBByUsername(username) {
 	const { rows } = await pool.query("SELECT * FROM users WHERE username = $1", [username]);
@@ -29,6 +38,10 @@ async function getMessagesFromDB() {
 	const { rows } = await pool.query("SELECT * FROM posts");
 	return rows;
 }
+
+async function deleteMessageFromDB(id) {
+	await pool.query("DELETE FROM posts WHERE id = $1", [id]);
+}
 module.exports = {
 	createUserInDB,
 	addMembershipToUserInDB,
@@ -37,4 +50,7 @@ module.exports = {
 	getUserFromDBById,
 	addPostToDB,
 	getMessagesFromDB,
+	checkUserAdminshipInDB,
+	deleteMessageFromDB,
+	addAdminshipToUserInDB,
 }
