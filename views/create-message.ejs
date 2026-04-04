@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create new message</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+    }
+    form {
+      max-width: 400px;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <h1>Create new message</h1>
+
+  <form action="/messages" method="POST">
+    
+
+    <label for="message">Username</label>
+    <input 
+      type="textarea" 
+      id="message" 
+      name="message" 
+      required 
+    />
+
+    <button type="submit">Post message</button>
+  </form>
+
+  <%- include('partials/footer') %>
+
+</body>
+</html>

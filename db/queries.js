@@ -20,10 +20,15 @@ async function getUserFromDBById(id) {
 	const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [id]);
 	return rows;
 }
+
+async function addPostToDB(content, user_id) {
+	await pool.query("INSERT INTO posts (content, user_id) VALUES ($1, $2)", [content, user_id]);
+}
 module.exports = {
 	createUserInDB,
 	addMembershipToUserInDB,
 	checkUserMembershipInDB,
 	getUserFromDBByUsername,
-	getUserFromDBById
+	getUserFromDBById,
+	addPostToDB,
 }

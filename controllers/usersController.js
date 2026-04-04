@@ -7,6 +7,7 @@ async function showMembershipForm(req, res, next) {
 	res.render("join-the-club", { membership: membershipStatus });
 }
 
+
 async function checkMembershipPassword(req, res, next) {
 	if (req.body.password === process.env.MEMBERSHIP_SECRET) {
 		await db.addMembershipToUserInDB(2);
@@ -15,8 +16,20 @@ async function checkMembershipPassword(req, res, next) {
 
 }
 
+function showMessageForm(req, res, next) {
+	res.render("create-message");
+}
+
+async function postNewMessage(req, res, next) {
+	const message = req.body.message;
+	await db.addPostToDB(message);
+	res.redirect("/");
+}
+
 
 module.exports = {
 	showMembershipForm,
 	checkMembershipPassword,
+	showMessageForm,
+	postNewMessage
 }
