@@ -24,7 +24,9 @@ authRouter.get("/signup", authController.showSignUpForm);
 authRouter.post("/signup", validateUser, authController.createUser);
 
 authRouter.get("/login", authController.showLoginForm);
-authRouter.post("/login", passport.authenticate("local", { successRedirect: "/", failureRedirect: "/" }));
+authRouter.post("/login", passport.authenticate("local", { successRedirect: "/", failureRedirect: "/login" }));
+
+authRouter.get("/logout", authController.logoutUser);
 
 module.exports = authRouter;
 

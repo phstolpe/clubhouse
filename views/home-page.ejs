@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Homepage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+    }
+    form {
+      max-width: 400px;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <h1>Homepage</h1>
+    <% if(user) {%>
+    <h2>logged in</h2>
+    <% } %>
+
+  <p>
+    Do not have an account? 
+    <a href="/signup">Sign up</a>
+  </p>
+  <p>
+	Already have an account? 
+    <a href="/login">Log in</a>
+  </p>
+
+  <%- include('partials/footer') %>
+
+</body>
+</html>
+

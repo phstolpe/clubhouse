@@ -12,15 +12,19 @@ function showLoginForm(req, res) {
 async function createUser(req, res) {
 	const hashedPassword = await bcrypt.hash(req.body.password, 10);
 	await db.createUserInDB(req.body.first_name, req.body.last_name, req.body.username, hashedPassword);
-	res.redirect("/signup");
+	res.redirect("/");
 }
-function loginUser(req, res) {
-	res.send("logged in!");
-
+function logoutUser(req, res, next) {
+	req.logout((err) => {
+		if (err) {
+			return next(err);
+		}
+		res.redirect("/");
+	});
 }
 module.exports = {
 	showSignUpForm,
 	showLoginForm,
 	createUser,
-	loginUser,
+	logoutUser,
 }
