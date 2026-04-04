@@ -35,7 +35,6 @@ const authRouter = require("./routes/authRouter");
 const usersRouter = require("./routes/usersRouter");
 app.use('/', authRouter);
 app.use('/', usersRouter);
-app.get('/', (req, res) => { res.render("home-page", { user: req.user }); });
 
 
 app.use((err, req, res, next) => {

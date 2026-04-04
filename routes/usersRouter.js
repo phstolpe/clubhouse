@@ -9,6 +9,9 @@ usersRouter.post("/membership", usersController.checkMembershipPassword);
 usersRouter.get("/new-message", usersController.showMessageForm);
 usersRouter.post("/messages", usersController.postNewMessage);
 
+usersRouter.get('/', usersController.getMessages);
+
+
 
 module.exports = usersRouter;
 

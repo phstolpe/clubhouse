@@ -36,6 +36,17 @@
     <h2>logged in</h2>
     <a href="/new-message">Create new message</a>
     <% } %>
+    <% messages.forEach(function(message) { %>
+  <div class="message">
+      <%if(user){%>
+      <small><%= message.first_name %></small><small><%= message.last_name %></small>
+      <%}%>
+    <p><%= message.content %></p>
+      <%if(user){%>
+    <small><%= message.created_at%></small>
+      <%}%>
+  </div>
+<% }); %>
 
   <p>
     Do not have an account? 

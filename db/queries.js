@@ -21,8 +21,13 @@ async function getUserFromDBById(id) {
 	return rows;
 }
 
-async function addPostToDB(content, user_id) {
-	await pool.query("INSERT INTO posts (content, user_id) VALUES ($1, $2)", [content, user_id]);
+async function addPostToDB(content, user_id, first_name, last_name) {
+	await pool.query("INSERT INTO posts (content, user_id, first_name, last_name) VALUES ($1, $2, $3, $4)", [content, user_id, first_name, last_name]);
+}
+
+async function getMessagesFromDB() {
+	const { rows } = await pool.query("SELECT * FROM posts");
+	return rows;
 }
 module.exports = {
 	createUserInDB,
@@ -31,4 +36,5 @@ module.exports = {
 	getUserFromDBByUsername,
 	getUserFromDBById,
 	addPostToDB,
+	getMessagesFromDB,
 }

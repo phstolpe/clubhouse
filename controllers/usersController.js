@@ -22,14 +22,20 @@ function showMessageForm(req, res, next) {
 
 async function postNewMessage(req, res, next) {
 	const message = req.body.message;
-	await db.addPostToDB(message);
+	await db.addPostToDB(message, req.user.id, req.user.first_name, req.user.last_name);
 	res.redirect("/");
 }
+
+async function getMessages(req, res, next) {
+	res.render("home-page", { user: req.user, messages: await db.getMessagesFromDB() });
+}
+
 
 
 module.exports = {
 	showMembershipForm,
 	checkMembershipPassword,
 	showMessageForm,
-	postNewMessage
+	postNewMessage,
+	getMessages,
 }
